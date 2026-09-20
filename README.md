@@ -113,7 +113,12 @@ sticky: true                # 置顶
 - `social`：社交链接（GitHub / BiliBili / 爱发电 / X / Email）
 - `friends`：友情链接（显示在底栏）
 - `footer.contact`：底栏联系方式（QQ / 邮箱）
-- `features`：功能开关（导航 / 进度条 / 公式 / 图表 / 打字机等，`false` 即关闭）
+- `features`：功能开关（导航 / 进度条 / 公式 / 图表 / 打字机 / 加载动画等，`false` 即关闭）
+  - `features.preloader`：加载动画。写 `false` 整体关闭；也可写成对象微调：
+    `enable`（开关）、`duration`（进度条时长 ms）、`min_display`（最短停留 ms）、
+    `max_wait`（兜底揭幕上限 ms）、`progress`（是否显示进度条）、`skip`（能否点击/按键跳过）。
+    系统开启「减少动态效果」时自动降级为极简淡出。
+    调试时访问 `?pl-debug` 可让加载动画停在原地慢慢看效果。
 - `background` / `banner`：全站背景图 / 首页大 Banner（图片放 `source/images/site/`）
 
 ***
@@ -143,7 +148,7 @@ hexo clean && hexo generate
 ## 🧩 五、主题功能层（开发者）
 
 JS 功能模块在 `themes/orange-tale/source/js/modules/`：
-`nav / reading-bar / back-top / copy-code / code-fold / reveal / math / mermaid / typewriter / search / page-transition / music / toc / lightbox / loader`
+`nav / reading-bar / back-top / copy-code / code-fold / reveal / math / mermaid / typewriter / search / preloader / music / toc / lightbox / loader`
 
 模块契约：`export default { name, init(ctx) }`，在 `features` 中可独立开关。
 样式层与功能层通过 `data-*` 钩子 / CSS 变量解耦，加新功能不碰样式。
@@ -228,7 +233,7 @@ public/ 静态文件 → 上传服务器即上线
 | mermaid       | `modules/mermaid.js` + `scripts/math-mermaid.js` | Mermaid 图表（本地化；主题色/缩放/平移/下载 SVG·PNG/复制代码） | `features.mermaid`  |
 | typewriter    | `modules/typewriter.js`                   | 首页标题打字机    | `features.typewriter` |
 | search        | `modules/search.js` + `scripts/search.js` | 站内搜索（本地 search.json） | `features.search`   |
-| page-transition | `modules/page-transition.js`            | 页面过渡动画 + 加载遮罩 | 常驻                 |
+| preloader     | `modules/preloader.js` + `layout/_partial/preloader.ejs`·`preloader-boot.ejs` | 加载动画（中央放大 Loading 文本 + 进度条 + 帷幕上收） | `features.preloader`（可写对象微调时长） |
 | music         | `modules/music.js`                        | 音乐播放器（本地歌单 playlist.json） | 常驻（features.music） |
 | toc           | `modules/toc.js`                          | 文章目录（博主卡翻面） | 常驻                 |
 | lightbox      | `modules/lightbox.js`                     | 文章图片灯箱（缩放/平移/切换） | `features.lightbox` |

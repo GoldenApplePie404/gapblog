@@ -1,0 +1,22 @@
+<%
+  /* 加载动画 · 遮罩标记（属于 <body> 内容，务必放在 <body> 内首个元素）
+     中央只放一行放大的 Loading 文本 + 底部进度条，越简洁越好；
+     role/aria-label 挂在容器上，视觉文本用 aria-hidden 避免被重复朗读。
+     配套的首帧关键 CSS / 主题预置 / 闸门脚本在 layout/_partial/preloader-boot.ejs（<head>）
+     动效时长与揭幕时机由 source/js/modules/preloader.js 接管 */
+  var cfg = theme.features && theme.features.preloader;
+  var plOn = cfg === undefined || cfg === null ? true : (typeof cfg === 'object' ? cfg.enable !== false : cfg !== false);
+%>
+<% if (plOn) { %>
+<div class="pl" id="preloader" role="status" aria-live="polite" aria-label="页面加载中">
+  <div class="pl-body">
+    <div class="pl-inner">
+      <!-- 逐字波浪：i 标签由 preloader.js 按文本自动拆分生成，改文案只需改这里 -->
+      <span class="pl-text" aria-hidden="true">Loading……</span>
+      <span class="pl-dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span>
+    </div>
+    <div class="pl-bar" aria-hidden="true"><i class="pl-bar-fill"></i></div>
+  </div>
+  <div class="pl-curtain" aria-hidden="true"></div>
+</div>
+<% } %>

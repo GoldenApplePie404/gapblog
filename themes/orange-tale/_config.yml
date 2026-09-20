@@ -1,4 +1,4 @@
-﻿# ==============================================
+# ==============================================
 # 橙の语 —— 二次元 × 商务 主题配置
 # 修改后无需重启服务器，刷新页面即可生效
 # ==============================================
@@ -65,6 +65,23 @@ features:
   abc: true          # ABC 乐谱渲染（abcjs 本地化，```abc 代码块，支持标题/调号/拍号/多声部）
   click_fx: true
   theme_toggle: true     # 暖橙点击特效 + 光标拖尾（纯 Canvas 2D，零依赖）
+  # 加载动画（Loading 遮罩：中央放大 Loading 文本 + 底部进度条，加载完成帷幕上收）
+  # 写 false 可整体关闭；也可写成对象微调：
+  #   preloader:
+  #     enable: true       # 开关
+  #     duration: 2500     # 进度条从 0 走到 100% 的时长（ms），真实加载更快则提前揭幕
+  #     min_display: 900   # 最短停留时间（ms），避免一闪而过
+  #     max_wait: 3200     # 最长等待时间（ms），兜底防止卡住不揭幕
+  #     progress: true     # 底部进度条
+  #     skip: true         # 允许点击 / 按键跳过加载动画
+  # 系统开启「减少动态效果」时自动降级为极简淡出
+  preloader:
+    enable: true
+    duration: 2500
+    min_display: 900
+    max_wait: 3200
+    progress: true
+    skip: true
 
 # 页脚
 footer:

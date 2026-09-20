@@ -717,6 +717,128 @@ img { max-width: 100%; }
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
+/* =========================================================
+   加载动画（金苹果 Loading）
+   标记与关键 CSS 在 layout/_partial/preloader.ejs，揭幕时机在 js/modules/preloader.js
+   这里只管「动」：文字浮现 / 圆点跳动 / 进度条 / 帷幕上收 / 正文错峰入场
+   颜色全部取主题变量，明暗两套主题自动适配
+   ========================================================= */
+.pl {
+  position: fixed; inset: 0; z-index: 9990; overflow: hidden;
+  color: var(--text);
+  /* 与纸面底纹同一套语言：同色底 + 墨点点阵，与全站背景无缝衔接 */
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width%3D'20' height%3D'20'%3E%3Ccircle cx%3D'2' cy%3D'2' r%3D'1' fill%3D'%23241F19' fill-opacity%3D'0.12'%2F%3E%3C%2Fsvg%3E");
+  background-size: 20px 20px;
+}
+.pl-body { position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; }
+/* 中央 Loading…… 文本：整体稍放大 + 暖橙主色，逐字起伏形成波浪 */
+.pl-inner { text-align: center; }
+.pl-text {
+  display: block;
+  font-family: var(--font-title); font-weight: 700;
+  /* 视口越大字号略微上浮（约 1.75rem～2.15rem） */
+  font-size: clamp(1.75rem, 4.6vw, 2.15rem);
+  letter-spacing: 0.16em;
+  /* 右移一个字距，抵消末字后多出的那段字距，视觉上才真正居中 */
+  text-indent: 0.16em;
+  color: var(--primary-deep);
+  animation: pl-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+/* 单个字符：由 preloader.js 按文本内容拆分生成 <i>，逐字延迟形成波浪 */
+.pl-text i {
+  display: inline-block; font-style: normal;
+  animation: pl-wave 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+/* 省略号字符（…）自带字内右侧留白，再叠上 0.16em 字距就会和 "Loading" 之间
+   空出一大段，看起来像断开的两截。这里去掉这部分字距，只补一点左内边距。 */
+.pl-text i.dot { letter-spacing: 0; padding-left: 0.06em; }
+
+/* 文本下方的波浪小圆点：与文字共用同一条时间线，波浪正好接着往下走 */
+.pl-dots { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 20px; height: 12px; }
+.pl-dots i {
+  display: block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--primary);
+  animation: pl-wave 1.5s ease-in-out infinite;
+  /* 文字 10 个字符共占 9 段延迟，圆点从这里接着往下排 */
+  animation-delay: calc(630ms + var(--i, 0) * 70ms);
+}
+
+/* 底部进度条（时长由模块按 preloader.duration 驱动） */
+.pl-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,151,0,0.14); overflow: hidden; }
+.pl-bar-fill { display: block; width: 0; height: 100%; border-radius: 0 3px 3px 0; background: linear-gradient(90deg, var(--amber), var(--primary), var(--primary-deep)); }
+html.pl-gate .pl-bar-fill { animation: pl-bar 2500ms cubic-bezier(0.16, 0.84, 0.28, 1) 0.1s both; }
+
+/* 角色与文字先淡出，帷幕再落下（帷幕底色跟随主题，形成整体上收） */
+html.pl-exit .pl-inner { animation: pl-veil 0.34s ease both; }
+html.pl-exit .pl-curtain { background: var(--bg); animation: pl-curtain-up 0.74s cubic-bezier(0.62, 0.02, 0.28, 1) 0.2s both; }
+
+/* 正文错峰入场
+   注意：揭幕时靠「加 .pl-ready」触发过渡，而不是「移除 .pl-gate」——
+   隐藏声明本身就挂在 .pl-gate 上，去掉它不会产生任何样式差值，过渡不会启动。
+   .pl-ready 与 .pl-gate 同为「1 类 + 1 元素」，但三条规则都写在后面，按顺序胜出。 */
+html.pl-gate .site-header,
+html.pl-gate .hero,
+html.pl-gate .sidebar-left,
+html.pl-gate .content-main,
+html.pl-gate .sidebar-right,
+html.pl-gate .site-footer { opacity: 0; transform: translateY(16px); }
+html.pl-ready .site-header,
+html.pl-ready .hero,
+html.pl-ready .sidebar-left,
+html.pl-ready .content-main,
+html.pl-ready .sidebar-right,
+html.pl-ready .site-footer {
+  opacity: 1; transform: none;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.pl-ready .hero { transition-delay: 0.05s; }
+html.pl-ready .sidebar-left,
+html.pl-ready .sidebar-right { transition-delay: 0.16s; }
+html.pl-ready .site-footer { transition-delay: 0.22s; }
+
+/* 文本浮现 */
+@keyframes pl-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* 波浪：单个字符 / 圆点依次抬起再落下，靠 animation-delay 逐位错开形成行进感 */
+@keyframes pl-wave {
+  0%, 22%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
+  9%            { transform: translateY(-15%) scale(1.06); opacity: 1; }
+}
+/* 进度条：先快后慢，收尾正好与揭幕衔接 */
+@keyframes pl-bar {
+  0%   { width: 0; }
+  30%  { width: 46%; }
+  68%  { width: 74%; }
+  100% { width: 100%; }
+}
+/* 揭幕：文字淡出 + 帷幕上收 */
+@keyframes pl-veil { to { opacity: 0; transform: scale(0.965); } }
+@keyframes pl-curtain-up { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+
+/* 减少动态效果：只保留一次极简淡出，不做位移与循环动画 */
+@media (prefers-reduced-motion: reduce) {
+  .pl-text { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .pl-text i, .pl-dots i { animation: none !important; transform: none !important; opacity: 1 !important; }
+  .pl-bar-fill { animation: none !important; width: 100% !important; }
+  .pl-curtain { display: none; }
+  html.pl-exit .pl-body { animation: pl-veil 0.3s ease both; }
+  /* 减少动态效果时不做错峰位移，但仍要保证正文可见
+     （防止关键内联 CSS 被缓存成旧版本时正文卡在 opacity:0） */
+  html.pl-gate .site-header,
+  html.pl-gate .hero,
+  html.pl-gate .sidebar-left,
+  html.pl-gate .content-main,
+  html.pl-gate .sidebar-right,
+  html.pl-gate .site-footer,
+  html.pl-ready .site-header,
+  html.pl-ready .hero,
+  html.pl-ready .sidebar-left,
+  html.pl-ready .content-main,
+  html.pl-ready .sidebar-right,
+  html.pl-ready .site-footer { opacity: 1 !important; transform: none !important; }
+}
+
 /* ===== 响应式 ===== */
 @media (max-width: 1080px) {
   .page-grid { grid-template-columns: 220px minmax(0, 1fr) 260px; gap: 20px; }
@@ -749,53 +871,12 @@ img { max-width: 100%; }
   .post-list { flex-direction: column; }
 }
 
-/* ===== 页面加载 / 跳转丝滑动画 ===== */
-body { opacity: 0; transition: opacity .45s ease, transform .45s ease; }
-body.is-loaded { opacity: 1; }
-body.is-leaving { opacity: 0; transform: translateY(-6px); }
-
-/* 跨文档视图转场（支持的浏览器原生丝滑跳转） */
-@view-transition { navigation: auto; }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: .42s;
-  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   body, .reveal { opacity: 1 !important; }
 }
 
-/* 跳转/加载指示器：旋转条 + 波浪点（单一橙相、无渐变） */
-#site-preloader {
-  position: fixed; inset: 0; z-index: 9999;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-  background: rgba(251, 248, 243, 0.94);
-  opacity: 0; visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0.35s;
-}
-#site-preloader.active { opacity: 1; visibility: visible; }
-.preloader-spinner {
-  width: 46px; height: 46px; border-radius: 50%;
-  border: 4px solid rgba(255, 151, 0, 0.18);
-  border-top-color: #FF9700;
-  animation: preloader-spin 0.8s linear infinite;
-}
-@keyframes preloader-spin { to { transform: rotate(360deg); } }
-.preloader-dots { display: flex; gap: 9px; }
-.preloader-dots i {
-  width: 9px; height: 9px; border-radius: 50%;
-  background: #C25E00;
-  animation: preloader-wave 1s ease-in-out infinite;
-}
-.preloader-dots i:nth-child(2) { animation-delay: 0.15s; }
-.preloader-dots i:nth-child(3) { animation-delay: 0.3s; }
-@keyframes preloader-wave {
-  0%, 100% { transform: translateY(0); opacity: 0.45; }
-  50% { transform: translateY(-9px); opacity: 1; }
-}
 
 /* 漂浮暖橙圆斑：背景几何动效（fixed 底层、不抢内容、reduced-motion 下由全局规则关闭） */
 .bg-deco { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }

@@ -15,7 +15,7 @@ import math from './modules/math.js';
 import mermaid from './modules/mermaid.js';
 import typewriter from './modules/typewriter.js';
 import search from './modules/search.js';
-import pageTransition from './modules/page-transition.js';
+import preloader from './modules/preloader.js';
 import music from './modules/music.js';
 import toc from './modules/toc.js';
 import lightbox from './modules/lightbox.js';
@@ -29,7 +29,7 @@ import themeToggle from './modules/theme-toggle.js';
 var features = (window.__AB__ && window.__AB__.features) || {};
 var ctx = { features: features, root: document };
 
-var modules = [nav, readingBar, backTop, copyCode, codeFold, masonry, reveal, math, mermaid, typewriter, search, pageTransition, music, toc, lightbox, bgDeco, tables, chart, clickFx, abc, themeToggle];
+var modules = [nav, readingBar, backTop, copyCode, codeFold, masonry, reveal, math, mermaid, typewriter, search, preloader, music, toc, lightbox, bgDeco, tables, chart, clickFx, abc, themeToggle];
 
 modules.forEach(function (mod) {
   if (features[mod.name] === false) return;

@@ -9,12 +9,14 @@ echo ============================================
 echo.
 
 rem ---- Reuse existing server ----
-rem If /gapblog/ on 4000 returns 200, blog is already running.
+rem If localhost:4000 returns 200, blog is already running.
 rem Just open it and exit - no restart, no killing other processes.
-for /f %%c in ('curl -s -o NUL -w "%%{http_code}" http://localhost:4000/gapblog/ 2^>nul') do set "code=%%c"
+for /f %%c in ('curl -s -o NUL -w "%%{http_code}" http://localhost:4000/ 2^>nul') do set "code=%%c"
 if "!code!"=="200" (
-  echo [*] Blog already running: http://localhost:4000/gapblog/
-  start "" "http://localhost:4000/gapblog/"
+  echo [*] Blog already running: http://localhost:4000/
+  echo [*] Window will close in 3s...
+  start "" "http://localhost:4000/"
+  timeout /t 3 >nul
   exit /b 0
 )
 
@@ -28,10 +30,10 @@ if not errorlevel 1 (
 )
 
 echo [*] Starting preview server on port !PORT!...
-echo [*] Visit: http://localhost:!PORT!/gapblog/
+echo [*] Visit: http://localhost:!PORT!/
 echo [*] Press Ctrl+C to stop
 echo.
-start "" "http://localhost:!PORT!/gapblog/"
+start "" "http://localhost:!PORT!/"
 npx hexo server -p !PORT!
 
 echo.

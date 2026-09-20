@@ -1,0 +1,45 @@
+<%
+  /* 加载动画 · 首帧引导（必须放在 <head>）
+     1) 关键 CSS 内联：不依赖 style.css，首帧即可绘制，避免闪白 / 正文闪现
+     2) 主题预置：样式表加载前就定好明暗，避免深色用户先看到白屏
+     3) 首帧闸门：给 <html> 加 .pl-gate，先锁滚动并藏住正文
+     遮罩标记本体在 layout/_partial/preloader.ejs（属于 <body>，不能放在 head 里） */
+  var cfg = theme.features && theme.features.preloader;
+  var plOn = cfg === undefined || cfg === null ? true : (typeof cfg === 'object' ? cfg.enable !== false : cfg !== false);
+%>
+<% if (plOn) { %>
+<style>
+/* 加载期间锁滚动；JS 接管后再允许滚动 */
+html.pl-gate, html.pl-gate body { overflow: hidden; }
+/* 加载动画播放期间先藏住正文：避免遮罩未介入时页面内容闪现 */
+html.pl-gate .site-header,
+html.pl-gate .site-main,
+html.pl-gate .site-footer,
+html.pl-gate .bg-deco,
+html.pl-gate .back-top { visibility: hidden; }
+.pl { display: none; }
+.pl-body { display: none; }
+html.pl-gate .pl { display: block; }
+html.pl-gate .pl-body { display: flex; }
+@media (prefers-reduced-motion: reduce) {
+  .pl-curtain { transition: none !important; }
+}
+</style>
+<script>(function () {
+  /* 主题预置：与 js/modules/theme-toggle.js 共用同一个 localStorage 键 */
+  try {
+    var saved = window.localStorage.getItem('gapblog-theme');
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+})();</script>
+<script>(function () {
+  /* 首帧闸门：必须在 <body> 之前执行 */
+  var d = document.documentElement;
+  d.className += ' pl-gate';
+  /* 禁用脚本时不做遮罩，直接展示正文 */
+  var noScript = document.createElement('noscript');
+  noScript.innerHTML = '<style>html.pl-gate{overflow:auto}html.pl-gate .site-header,html.pl-gate .site-main,html.pl-gate .site-footer,html.pl-gate .bg-deco,html.pl-gate .back-top{visibility:visible}html.pl-gate .pl{display:none!important}</style>';
+  document.head.appendChild(noScript);
+})();</script>
+<% } %>

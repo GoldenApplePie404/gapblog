@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // 暖橙点击特效 + 光标拖尾（纯 Canvas 2D，零依赖）
 // ============================================================
 // 对齐主题「橙の语」配色（#FF9700 / #FFB84D / #FFD9A0 / #C25E00），
@@ -45,11 +45,11 @@ export default {
 
     // —— 粒子池（click burst）——
     var particles = [];
-    var MAX_PARTICLES = 160;
+    var MAX_PARTICLES = 80;
 
     function emitBurst(x, y) {
-      // 16 颗橙黄粒子向外飞，圆形与三角形交替
-      var count = 16;
+      // 10 颗橙黄粒子向外飞，圆形与三角形交替
+      var count = 10;
       for (var i = 0; i < count; i++) {
         if (particles.length >= MAX_PARTICLES) particles.shift();
         var ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
@@ -81,9 +81,9 @@ export default {
 
     // —— 拖尾点（trail）——
     var trail = [];
-    var TRAIL_MAX = 28;
+    var TRAIL_MAX = 14;
     var lastTrailX = -999, lastTrailY = -999;
-    var TRAIL_GAP = 8;  // 像素间距，小于此不生成新点（降频）
+    var TRAIL_GAP = 12;  // 像素间距，小于此不生成新点（降频）
 
     function emitTrail(x, y) {
       var dx = x - lastTrailX, dy = y - lastTrailY;
