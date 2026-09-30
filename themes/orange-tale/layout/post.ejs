@@ -14,9 +14,7 @@
       <% if (page.updated && date(page.updated, 'YYYY-MM-DD') !== date(page.date, 'YYYY-MM-DD')) { %>
         <span class="meta-sep">·</span><span class="meta-item">更新于 <%- date(page.updated, 'YYYY-MM-DD') %></span>
       <% } %>
-      <% var plainText = strip_html(page.content).replace(/\s+/g, ''); var minutes = Math.max(1, Math.round(plainText.length / 350)); %>
-      <span class="meta-sep">·</span><span class="meta-item"><svg class="icon"><use xlink:href="<%- url_for('images/icons.svg') %>#icon-file"></use></svg><%= plainText.length %> 字</span>
-      <span class="meta-sep">·</span><span class="meta-item"><svg class="icon"><use xlink:href="<%- url_for('images/icons.svg') %>#icon-clock"></use></svg>约 <%= minutes %> 分钟</span>
+      <span class="meta-sep">·</span><span class="meta-item"><svg class="icon"><use xlink:href="<%- url_for('images/icons.svg') %>#icon-clock"></use></svg><%- readingStats(page.content, { showCount: true }) %></span>
       <% if (page.categories && page.categories.length) { %>
         <span class="meta-sep">·</span>
         <span class="post-cats"><% page.categories.each(function (cat) { %><a href="<%- url_for(cat.path) %>"><%= cat.name %></a><% }); %></span>

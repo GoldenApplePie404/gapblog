@@ -1,0 +1,165 @@
+{
+  // ============================================================
+  // 本博客专用的 Markdown 代码片段
+  // 用法：在 .md 文件里输入前缀（如 `newpost`）按 Tab 即可展开
+  // 语法全部对照本站实际配置，可直接使用：
+  //   - front-matter 字段见 scaffolds/post.md
+  //   - admonition 类型见 themes/orange-tale/scripts/admonition.js
+  //   - chart / mermaid / abc 见主题 _config.yml 的 features 说明
+  // ============================================================
+
+  "新文章模板（含 front-matter）": {
+    "scope": "markdown",
+    "prefix": "newpost",
+    "body": [
+      "---",
+      "title: ${1:文章标题}",
+      "date: ${2:${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE} ${CURRENT_HOUR}:${CURRENT_MINUTE}:00}",
+      "tags: [${3:标签1, 标签2}]",
+      "categories: [${4:分类}]",
+      "img_dir: ${5:与本文文件名一致}",
+      "# cover: /images/posts/${5}/cover.webp",
+      "# banner: /images/posts/${5}/banner.webp",
+      "# sticky: true",
+      "---",
+      "",
+      "${6:开头一段，这段会作为首页卡片摘要。}",
+      "",
+      "<!-- more -->",
+      "",
+      "${0:正文开始}",
+      ""
+    ],
+    "description": "新建文章：front-matter。img_dir 建议与文章文件名一致，这样粘贴图片能全自动归档"
+  },
+
+  "已有文章的 front-matter": {
+    "scope": "markdown",
+    "prefix": "fm",
+    "body": [
+      "---",
+      "title: ${1:标题}",
+      "date: ${2:${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE} ${CURRENT_HOUR}:${CURRENT_MINUTE}:00}",
+      "tags: [${3}]",
+      "categories: [${4}]",
+      "img_dir: ${5}",
+      "cover: /images/posts/${5}/${6:cover.webp}",
+      "---"
+    ],
+    "description": "完整 front-matter（含封面）"
+  },
+
+  "配图（Markdown 语法 + 懒加载已自动处理）": {
+    "scope": "markdown",
+    "prefix": "img",
+    "body": ["![${1:图片说明}](/images/posts/${2:img_dir}/${3:文件名}.webp)"],
+    "description": "插入配图；若装了 Paste Image 插件，直接 Ctrl+Alt+V 粘贴更快"
+  },
+
+  "配图（postimg 标签写法）": {
+    "scope": "markdown",
+    "prefix": "pimg",
+    "body": ["{% postimg ${1:文件名}.webp %}"],
+    "description": "用主题标签插图：目录自动取该文 img_dir，alt 自动取文件名"
+  },
+
+  "提示框": {
+    "scope": "markdown",
+    "prefix": "note",
+    "body": ["> [!${1|note,tip,info,warning,danger,success,question|}] ${2:标题}", "> ${3:内容}", "> ${4:续行}"],
+    "description": "彩色提示块（GitHub / Typora 风格，7 种类型）"
+  },
+
+  "Chart.js 图表": {
+    "scope": "markdown",
+    "prefix": "chart",
+    "body": [
+      "```chart",
+      "{",
+      "  \"type\": \"${1|line,bar,pie,doughnut,polarArea,radar,scatter|}\",",
+      "  \"title\": \"${2:图表标题}\",",
+      "  \"labels\": [${3:\"A\", \"B\", \"C\"}],",
+      "  \"datasets\": [",
+      "    { \"label\": \"${4:数据系列}\", \"data\": [${5:1, 2, 3}] }",
+      "  ]",
+      "}",
+      "```"
+    ],
+    "description": "Chart.js 图表（主题已本地化，无需联网）"
+  },
+
+  "Mermaid 图表": {
+    "scope": "markdown",
+    "prefix": "mermaid",
+    "body": [
+      "```mermaid",
+      "${1|graph TD,sequenceDiagram,gantt,classDiagram,stateDiagram-v2,pie|title ${2:标题}|}",
+      "  ${3:A[起点] --> B[终点]}",
+      "```"
+    ],
+    "description": "Mermaid 图表（流程图 / 时序图 / 甘特图等）"
+  },
+
+  "ABC 乐谱": {
+    "scope": "markdown",
+    "prefix": "abc",
+    "body": [
+      "```abc",
+      "---",
+      "tempo: ${1:120}",
+      "instrument: ${2|piano,guitar,violin,flute|}",
+      "loop: ${3:true}",
+      "---",
+      "T: ${4:曲名}",
+      "C: ${5:作者}",
+      "M: ${6:4/4}",
+      "L: ${7:1/4}",
+      "K: ${8:C}",
+      "${9:C C G G | A A G2 |}",
+      "```"
+    ],
+    "description": "ABC 乐谱（可渲染五线谱并支持播放）"
+  },
+
+  "行内公式": {
+    "scope": "markdown",
+    "prefix": "imath",
+    "body": ["\\$${1:x^2 + y^2 = z^2}\\$"],
+    "description": "行内 LaTeX 公式"
+  },
+
+  "块级公式": {
+    "scope": "markdown",
+    "prefix": "dmath",
+    "body": ["\\$\\$", "${1:E = mc^2}", "\\$\\$"],
+    "description": "独立成行的 LaTeX 公式"
+  },
+
+  "折叠块（HTML details）": {
+    "scope": "markdown",
+    "prefix": "fold",
+    "body": ["<details>", "<summary>${1:点开查看更多}</summary>", "", "${2:折叠起来的内容}", "", "</details>"],
+    "description": "原生折叠块；样式较朴素，需要美化可再加 CSS"
+  },
+
+  "代码块（带语言）": {
+    "scope": "markdown",
+    "prefix": "code",
+    "body": ["```${1|bash,python,javascript,c,cpp,json,yaml,html,css,styl,ini|}", "${2:代码}", "```"],
+    "description": "代码块；超过 15 行会自动折叠"
+  },
+
+  "站内链接": {
+    "scope": "markdown",
+    "prefix": "link",
+    "body": ["[${1:链接文字}](${2:/archives/})"],
+    "description": "站内链接（相对根路径，自动适配子目录部署）"
+  },
+
+  "摘要分割线": {
+    "scope": "markdown",
+    "prefix": "more",
+    "body": ["<!-- more -->"],
+    "description": "首页卡片摘要到这里为止"
+  }
+}

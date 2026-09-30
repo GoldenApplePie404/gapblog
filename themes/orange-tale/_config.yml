@@ -83,6 +83,32 @@ features:
     progress: true
     skip: true
 
+# ---- 阅读时长 / 字数统计 ----
+# 统计算法会先剔除代码块与行内代码，再按中英文分别计速
+# （技术文章代码占比高，若把代码当成正文会让时长严重虚高）
+reading:
+  cjk_per_minute: 300    # 中文阅读速度（字/分钟）
+  words_per_minute: 200  # 英文阅读速度（词/分钟）
+  min_minutes: 1         # 最短显示时长，避免短文显示「0 分钟」
+  show_count: true       # 文章页是否显示「N 字」（false 则只显示「约 X 分钟」）
+
+# ---- 站内搜索索引 ----
+# 索引文件 /search.json 由 themes/orange-tale/scripts/search.js 生成
+search:
+  full_text: true        # true=索引含正文（支持全文匹配）；false=只索引标题/标签/分类
+  max_content: 4000      # 每篇正文最多收录多少字符（超出不参与匹配，用于控制索引体积）
+                         # 实测：2000 字时 15/16 篇都顶到上限，尾部内容搜不到；
+                         # 4000 字为召回与体积的折中（索引约 140 KB）
+                         # 想全文可搜就调大（体积线性增长），想最小索引就设 full_text: false
+
+# ---- 正文图片处理 ----
+# 由 themes/orange-tale/scripts/images.js 在渲染后统一处理
+images:
+  lazy: true             # 给正文图片补 loading="lazy"（首屏外的图不抢带宽）
+  async_decode: true     # 补 decoding="async"，解码不阻塞渲染
+  fill_alt: true         # 图片没有 alt 时用文件名兜底（利于无障碍与 SEO）
+  eager_first: false     # true=每篇第一张图不懒加载（首图通常在首屏）
+
 # 页脚
 footer:
   about: 成分复杂喵~    # 侧边栏博主卡签名

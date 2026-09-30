@@ -5,7 +5,9 @@ desktop.ini
 
 # ===== 编辑器 / IDE =====
 .idea/
-.vscode/
+# .vscode/ 保留纳入版本管理：里面的 settings.json（图片粘贴路径配置）
+# 与 blog.code-snippets（front-matter / 图表 / 公式等模板）是本博客的写作环境，
+# 换电脑或重装后可直接复用，不必再配一遍
 *.iml
 *.swp
 

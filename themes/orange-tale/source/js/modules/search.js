@@ -19,25 +19,42 @@ export default {
     var index = null;
     var timer = null;
 
+    // 索引载入后为每条预存小写检索串（_hay）。
+    // 原先是在 query() 里每次按键都对全部文章重新拼串 + toLowerCase()，
+    // 按本站正文体量属于纯浪费；这里改成只算一次。
+    function buildIndex(data) {
+      var list = Array.isArray(data) ? data : [];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        it._hay = (String(it.title || '') + ' ' +
+          (it.tags || []).join(' ') + ' ' +
+          (it.categories || []).join(' ') + ' ' +
+          String(it.content || '')).toLowerCase();
+      }
+      return list;
+    }
+
     function loadIndex() {
       if (index) return Promise.resolve(index);
       return fetch(INDEX_URL)
         .then(function (r) { return r.json(); })
-        .then(function (data) { index = data; return index; });
+        .then(function (data) { index = buildIndex(data); return index; });
     }
 
     function query(q) {
       var tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
       if (!tokens.length) return [];
-      return (index || []).filter(function (item) {
-        var hay = (item.title + ' ' + (item.tags || []).join(' ') + ' ' +
-          (item.categories || []).join(' ') + ' ' + (item.content || '')).toLowerCase();
-        return tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+      return index.filter(function (item) {
+        var hay = item._hay || '';
+        for (var i = 0; i < tokens.length; i++) {
+          if (hay.indexOf(tokens[i]) === -1) return false; // 多词 AND
+        }
+        return true;
       }).slice(0, 10);
     }
 
     function highlight(text, q) {
-      var out = text;
+      var out = String(text == null ? '' : text);
       var tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
       tokens.forEach(function (t) {
         var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
@@ -46,14 +63,16 @@ export default {
       return out;
     }
 
+    // 摘要优先在正文里定位关键词取上下文；找不到就用索引预存的 excerpt。
+    // 注意 sub 可能为空 —— 必须兜底，否则会往页面里插入字面量 "undefined"。
     function excerpt(item, q) {
       var text = item.content || '';
-      var lower = text.toLowerCase();
       var t = (q.toLowerCase().split(/\s+/).filter(Boolean)[0] || '').trim();
-      var idx = t ? lower.indexOf(t) : -1;
+      var idx = t ? text.toLowerCase().indexOf(t) : -1;
       var start = idx > 60 ? idx - 40 : 0;
-      var snippet = (start > 0 ? '…' : '') + text.slice(start, start + 110) +
-        (text.length > start + 110 ? '…' : '');
+      var sub = text.substr(start, 110) || '';
+      if (!sub) sub = item.excerpt || '';
+      var snippet = (start > 0 ? '…' : '') + sub + (text.length > start + sub.length ? '…' : '');
       return highlight(snippet, q);
     }
 

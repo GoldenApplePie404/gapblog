@@ -119,6 +119,13 @@ sticky: true                # 置顶
     `max_wait`（兜底揭幕上限 ms）、`progress`（是否显示进度条）、`skip`（能否点击/按键跳过）。
     系统开启「减少动态效果」时自动降级为极简淡出。
     调试时访问 `?pl-debug` 可让加载动画停在原地慢慢看效果。
+- `reading`：阅读时长 / 字数统计（`cjk_per_minute` 中文速度、`words_per_minute` 英文速度、
+  `min_minutes` 最短时长、`show_count` 是否在文章页显示「N 字」）。
+  统计算法会**先剔除代码块与行内代码**再计速——技术文章代码占比高
+  （本站实测占源文件 57%），把代码当正文会让时长严重虚高。
+- `search`：站内搜索索引（`full_text` 是否索引正文、`max_content` 每篇收录字符上限）。
+- `images`：正文图片统一处理（`lazy` 补懒加载、`async_decode` 补异步解码、
+  `fill_alt` 缺 alt 时用文件名兜底、`eager_first` 首图不懒加载）。
 - `background` / `banner`：全站背景图 / 首页大 Banner（图片放 `source/images/site/`）
 
 ***
@@ -200,12 +207,18 @@ source/*.md
 marked 解析 Markdown → HTML
    │  tag postimg（解析 {% postimg %} 配图标签）
    │  after_post_render（还原为 .math / .mermaid 容器）
+   │  after_post_render（images.js：补 loading=lazy / decoding=async / 缺失的 alt）
    ▼
 EJS 模板渲染（layout + _partial 组件拼装）
+   │  helper readingStats / readingMinutes（0-reading-stats.js + reading-stats.js）
    │  generator（index/archive/category/tag + search.json 索引）
    ▼
 public/ 静态文件 → 上传服务器即上线
 ```
+
+> ⚠ `after_post_render` 系列过滤器**只在文章渲染时触发**，而 Hexo 会把渲染结果缓存进
+> `db.json`。改完这类脚本（`images.js`、`math-mermaid.js`）必须 `hexo clean` 后再
+> `hexo generate`，否则缓存命中、改动静默不生效。
 
 浏览器端：`layout.ejs` 注入 `window.__AB__.features` 配置，
 `main.js` 按开关加载对应 JS 模块并执行 `init(ctx)`。

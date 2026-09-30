@@ -1,0 +1,79 @@
+{
+  // ============================================================
+  // VS Code 工作区配置（为本站定制）
+  //
+  // 需要安装的扩展：
+  //   1. Paste Image               (mushan.vscode-paste-image)          ← 图片粘贴，最省事的一项
+  //   2. Markdown All in One       (yzhang.markdown-all-in-one)         ← 快捷键 / 目录 / 格式化
+  //   3. Markdown Preview Enhanced (shd101wyy.markdown-preview-enhanced) ← 公式与 Mermaid 实时预览
+  //
+  // 一键安装：Ctrl+P 粘贴下面这行回车
+  //   ext install mushan.vscode-paste-image yzhang.markdown-all-in-one shd101wyy.markdown-preview-enhanced
+  // ============================================================
+
+  // ---- 图片粘贴：自动落到 source/images/posts/<文件名>/ ----
+  // 说明：Paste Image 官方仅支持 ${currentFileDir} / ${projectRoot} /
+  //      ${currentFileName} / ${currentFileNameWithoutExt} 四种变量（不含 ${input:xxx}）。
+  //      所以这里用「文章文件名（去扩展名）」作为图片目录名，粘贴全程零手动输入。
+  //
+  // ⚠ 使用约定：文章的 front-matter 里 img_dir 要与文章文件名一致
+  //   例：文章「Godot学习笔记.md」→ img_dir: Godot学习笔记
+  //       图片存到 source/images/posts/Godot学习笔记/，引用 /images/posts/Godot学习笔记/x.png
+  //
+  // 想换别的目录名？粘贴前先选中一段文字，Paste Image 会拿它当目录名。
+  "pasteImage.path": "${projectRoot}/source/images/posts/${currentFileNameWithoutExt}",
+  "pasteImage.basePath": "${projectRoot}/source",
+  "pasteImage.prefix": "/",
+  "pasteImage.namePrefix": "${currentFileNameWithoutExt}-",
+  "pasteImage.defaultName": "YMMDD-HHmmss",
+  "pasteImage.forceUnixStyleSeparator": true,
+  // 粘贴后弹输入框确认文件名：顺手写个人话名字（如 wiring-diagram）
+  "pasteImage.showFilePathConfirmInputBox": true,
+  "pasteImage.filePathConfirmInputBoxMode": "onlyName",
+
+  // ---- Markdown 写作体验 ----
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": true
+    },
+    "editor.snippetSuggestions": "top",
+    "editor.tabSize": 2,
+    // 中文写作不需要按单词补全，避免干扰
+    "editor.wordBasedSuggestions": "off",
+    "editor.renderWhitespace": "none",
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.unicodeHighlight.invisibleCharacters": false
+  },
+
+  "editor.suggest.showWords": false,
+
+  // ---- 资源管理器：隐藏 Hexo 生成的缓存与产物，减少干扰 ----
+  // （如果哪天想手动翻 public 里的产物，临时注释掉下面两行即可）
+  "files.exclude": {
+    "**/db.json": true,
+    "**/public": true,
+    "**/.deploy_git": true,
+    "**/*.log": true
+  },
+  // 搜索时也跳过这些大目录，避免全局搜索变慢
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/public": true,
+    "**/db.json": true,
+    "**/themes/orange-tale/source/js/vendor": true,
+    "**/themes/orange-tale/source/fonts": true
+  },
+
+  // ---- 字体：与博客正文一致的文楷，写作时所见即所得 ----
+  "editor.fontFamily": "'LXGW WenKai', Consolas, 'Courier New', monospace",
+  "editor.fontLigatures": false,
+
+  // ---- 文件编码与换行：避免中文乱码、避免 CRLF 混入 ----
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}

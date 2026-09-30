@@ -408,7 +408,8 @@ img { max-width: 100%; }
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 0.8rem; color: var(--muted); }
-.meta-item { display: inline-flex; align-items: center; gap: 5px; }
+/* nowrap：日期（2026-08-01）会在连字符处被折成「2026-08- / 01」两行，必须禁止 */
+.meta-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .meta-item .icon { color: var(--primary-deep); }
 .meta-tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .meta-tags a { color: var(--primary-deep); font-weight: 600; }
