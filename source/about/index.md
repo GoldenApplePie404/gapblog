@@ -59,7 +59,7 @@ date: 2026-08-25 23:00:00
 ## 关于赞助
 
 博客唯一赞助渠道是[爱发电](https://afdian.com/a/goldenapplepie)，任何其它形式的赞助渠道都是违规的，如有请及时举报，谢谢！其它的没啥介绍了，随便摸索一下就会知道了(～￣▽￣)～
-（附：[财务账单](https://blog.goldenapplepie.xyz/bill)）
+（附：[财务账单](/bill/)）
 
 ---
 

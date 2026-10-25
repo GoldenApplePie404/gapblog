@@ -63,6 +63,7 @@ features:
   tables: true       # 文章内超宽表格横向滚动，避免溢出容器
   chart: true        # 通用图表（Chart.js 本地化，支持 radar/line/bar/pie/doughnut/scatter/polarArea；```chart 或 ```radar 代码块）
   abc: true          # ABC 乐谱渲染（abcjs 本地化，```abc 代码块，支持标题/调号/拍号/多声部）
+  bill: true         # 账单页（/bill/ 静态账本展示 + Chart.js 图表，数据 /data/bills.json）
   click_fx: true
   theme_toggle: true     # 暖橙点击特效 + 光标拖尾（纯 Canvas 2D，零依赖）
   # 加载动画（Loading 遮罩：中央放大 Loading 文本 + 底部进度条，加载完成帷幕上收）

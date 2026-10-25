@@ -1,0 +1,49 @@
+<%#
+  账单页（/bill/）：静态账本展示
+  数据来自 /data/bills.json，由 js/modules/bill.js 运行时 fetch 渲染
+  本模板只出骨架：汇总卡占位 + 图表画布 + 明细表容器
+%>
+<article class="post page bill-page" id="billPage">
+  <nav class="breadcrumb">
+    <a href="<%- url_for('/') %>"><svg class="icon"><use xlink:href="<%- url_for('images/icons.svg') %>#icon-home"></use></svg>首页</a>
+    <span class="crumb-sep">/</span>
+    <span>账单</span>
+  </nav>
+
+  <header class="post-header">
+    <h1 class="post-title">账单</h1>
+    <p class="bill-subtitle">本站运营开销的流水记录 —— 纯静态展示</p>
+  </header>
+
+  <div class="bill-summary">
+    <div class="bill-stat"><span class="bill-stat-label">总支出</span><span class="bill-stat-value bill-neg" data-bill="expense">--</span></div>
+    <div class="bill-stat"><span class="bill-stat-label">总收入</span><span class="bill-stat-value bill-pos" data-bill="income">--</span></div>
+    <div class="bill-stat"><span class="bill-stat-label">净结余</span><span class="bill-stat-value" data-bill="net">--</span></div>
+    <div class="bill-stat"><span class="bill-stat-label">记录数</span><span class="bill-stat-value" data-bill="count">--</span></div>
+  </div>
+
+  <div class="bill-grid">
+    <section class="card bill-card">
+      <h2 class="bill-card-title">年度收支</h2>
+      <div class="bill-chart-box"><canvas id="billYearChart" role="img" aria-label="年度收入与支出的柱状图"></canvas></div>
+    </section>
+    <section class="card bill-card">
+      <h2 class="bill-card-title">累计净投入</h2>
+      <div class="bill-chart-box"><canvas id="billTrendChart" role="img" aria-label="累计净投入的折线图"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card bill-card">
+    <h2 class="bill-card-title">账单明细</h2>
+    <div class="bill-table-wrap">
+      <table class="bill-table">
+        <thead>
+          <tr><th>日期</th><th>项目</th><th>类型</th><th class="bill-col-amount">金额</th></tr>
+        </thead>
+        <tbody data-bill-rows>
+          <tr><td colspan="4" class="bill-loading">加载中…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

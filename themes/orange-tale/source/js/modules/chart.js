@@ -162,8 +162,9 @@ function buildConfig(cfg) {
         },
         tooltip: {
           backgroundColor: theme.tooltipBg,
-          titleColor: theme.text,
-          bodyColor: theme.text,
+          // tooltip 底色恒为深色，亮色模式下 --text 也是深色，必须改用浅色字，否则黑底黑字
+          titleColor: theme.dark ? theme.text : '#fff',
+          bodyColor: theme.dark ? theme.text : '#fff',
           borderColor: theme.grid,
           borderWidth: 1
         }

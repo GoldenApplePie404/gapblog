@@ -25,11 +25,12 @@ import chart from './modules/chart.js';
 import clickFx from './modules/click-fx.js';
 import abc from './modules/abc.js';
 import themeToggle from './modules/theme-toggle.js';
+import bill from './modules/bill.js';
 
 var features = (window.__AB__ && window.__AB__.features) || {};
 var ctx = { features: features, root: document };
 
-var modules = [nav, readingBar, backTop, copyCode, codeFold, masonry, reveal, math, mermaid, typewriter, search, preloader, music, toc, lightbox, bgDeco, tables, chart, clickFx, abc, themeToggle];
+var modules = [nav, readingBar, backTop, copyCode, codeFold, masonry, reveal, math, mermaid, typewriter, search, preloader, music, toc, lightbox, bgDeco, tables, chart, clickFx, abc, themeToggle, bill];
 
 modules.forEach(function (mod) {
   if (features[mod.name] === false) return;
