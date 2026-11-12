@@ -5,8 +5,6 @@ tags: [DeepSeek, dsh, Windows, 教程]
 categories: [技术笔记]
 img_dir: deepseek-harness-guide
 cover: /images/posts/deepseek-harness-guide/cover.webp  # 首页卡片封面
-# banner: /images/posts/deepseek-harness-guide/banner.jpg  # 文章页顶部大图（可选）
-# sticky: false
 ---
 
 DeepSeek Harness (dsh) 是 DeepSeek 官方出品的命令行 / WebUI 工具。本文记录 Windows 从零安装全流程：前置依赖、全局安装、rc.6 版本已知 BUG 避坑、配置文件手动编写、第三方插件安装，以及官方验证可复现的完整卸载方案。
