@@ -89,8 +89,9 @@ export default {
     }
 
     // 中央文本逐字拆分（波浪动效依赖每个字符一个 <i>）
+    // 模板已服务端拆好 <i> 时跳过重建：JS 再重建一次会瞬时重排文本，造成间距跳变
     var textEl = overlay.querySelector('.pl-text');
-    if (textEl) waveChars(textEl);
+    if (textEl && !textEl.querySelector('i')) waveChars(textEl);
 
     // 遮罩内也跟随明暗主题（切换主题时遮罩颜色与文字同步变化）
     function syncTheme() {

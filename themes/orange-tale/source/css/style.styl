@@ -735,20 +735,80 @@ img { max-width: 100%; }
 .pl-body { position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; }
 /* 中央 Loading…… 文本：整体稍放大 + 暖橙主色，逐字起伏形成波浪 */
 .pl-inner { text-align: center; }
+/* 加载形象：独立专属图，圆形裁切；外包一层轨道容器，光点围着图标转
+   源图已 trim 掉四周纯色橙底再居中补底，图案本体占满圆内 */
+.pl-icon-wrap {
+  position: relative;
+  display: block;
+  width: clamp(100px, 14vw, 120px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 auto 26px;
+  animation: pl-bob 1.5s ease-in-out infinite;
+}
+.pl-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 6px 22px rgba(249, 115, 22, 0.28);
+  /* 呼吸光晕：阴影缓缓收放，图标的「存在感」随轨道运动一起起伏 */
+  animation: pl-glow 2.4s ease-in-out infinite;
+}
+@keyframes pl-glow {
+  0%, 100% { box-shadow: 0 6px 18px rgba(249, 115, 22, 0.22); }
+  50%      { box-shadow: 0 8px 30px rgba(249, 115, 22, 0.45); }
+}
+/* 环绕轨道：淡虚线圆 + 一道反向环流的亮橙弧光 */
+.pl-orbit {
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  border: 2px dashed rgba(249, 115, 22, 0.3);
+  animation: pl-orbit-spin 1.6s linear infinite;
+}
+/* 一道亮橙弧光：与虚线轨道反向环流，增加层次但不喧宾夺主 */
+.pl-orbit::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: rgba(249, 115, 22, 0.8);
+  border-right-color: rgba(249, 115, 22, 0.25);
+  animation: pl-orbit-spin-rev 1.1s linear infinite;
+}
+@keyframes pl-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pl-orbit-spin-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes pl-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
 .pl-text {
   display: block;
-  font-family: var(--font-title); font-weight: 700;
+  /* 纯系统字体栈：加载遮罩是首帧画面，不触发 LXGW WenKai 的 webfont 下载，
+     文字第一时间就能以本机字体渲染，避免 FOUT */
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  font-weight: 700;
   /* 视口越大字号略微上浮（约 1.75rem～2.15rem） */
   font-size: clamp(1.75rem, 4.6vw, 2.15rem);
-  letter-spacing: 0.16em;
+  /* 字距放在每个 <i> 上（见下方 .pl-text i）而不是这里：
+     JS 拆字后容器 letter-spacing 会在 <i> 之间再叠一次，字距瞬间翻倍 */
+  letter-spacing: 0;
   /* 右移一个字距，抵消末字后多出的那段字距，视觉上才真正居中 */
   text-indent: 0.16em;
   color: var(--primary-deep);
   animation: pl-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
-/* 单个字符：由 preloader.js 按文本内容拆分生成 <i>，逐字延迟形成波浪 */
+/* 单个字符：由 preloader.js 按文本内容拆分生成 <i>，逐字延迟形成波浪
+   字距统一在这里生效（字符自带尾随字距），容器上必须保持 0 防止拆字后翻倍 */
 .pl-text i {
   display: inline-block; font-style: normal;
+  letter-spacing: 0.16em;
   animation: pl-wave 1.5s ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * 70ms);
 }
@@ -821,6 +881,8 @@ html.pl-ready .site-footer { transition-delay: 0.22s; }
 @media (prefers-reduced-motion: reduce) {
   .pl-text { animation: none !important; opacity: 1 !important; transform: none !important; }
   .pl-text i, .pl-dots i { animation: none !important; transform: none !important; opacity: 1 !important; }
+  .pl-icon, .pl-icon-wrap { animation: none !important; transform: none !important; }
+  .pl-orbit, .pl-orbit::after { animation: none !important; }
   .pl-bar-fill { animation: none !important; width: 100% !important; }
   .pl-curtain { display: none; }
   html.pl-exit .pl-body { animation: pl-veil 0.3s ease both; }

@@ -11,8 +11,14 @@
 <div class="pl" id="preloader" role="status" aria-live="polite" aria-label="页面加载中">
   <div class="pl-body">
     <div class="pl-inner">
-      <!-- 逐字波浪：i 标签由 preloader.js 按文本自动拆分生成，改文案只需改这里 -->
-      <span class="pl-text" aria-hidden="true">Loading……</span>
+      <!-- 加载形象：独立于顶栏 icon 的专属图（orange 底猫娘） + 环绕轨道光点 -->
+      <span class="pl-icon-wrap" aria-hidden="true">
+        <img class="pl-icon" src="<%- url_for('images/site/preloader-icon.webp') %>" alt="">
+        <i class="pl-orbit"></i>
+      </span>
+      <!-- 逐字波浪：直接在模板里拆好 <i>（服务端输出即最终结构，JS 不再重排文本，
+           避免纯文本 → 逐字切换瞬间的间距跳变）；改文案只需改下面这个字符串 -->
+      <span class="pl-text" aria-hidden="true"><% 'Loading……'.split('').forEach(function (ch, i) { %><i style="--i:<%= i %>"<%- ch === '\u2026' || ch === '\u22ef' ? ' class="dot"' : '' %>><%= ch %></i><% }); %></span>
       <span class="pl-dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span>
     </div>
     <div class="pl-bar" aria-hidden="true"><i class="pl-bar-fill"></i></div>
