@@ -254,3 +254,8 @@ public/ 静态文件 → 上传服务器即上线
 | postimg       | `scripts/tags.js`                         | 文章配图标签     | 常驻                 |
 
 > 模块契约：`export default { name, init(ctx) }`；开关在 `themes/orange-tale/_config.yml` 的 `features.*` 中，设为 `false` 即不加载对应 JS。
+
+Todo：
+
+- **本地编辑器客户端（规划中）**：为本博客配套一个衍生项目「gapblog-editor」——Electron + Node（hexo 以库方式接入，不经命令行）+ Vue 3 的 pnpm monorepo 架构；作为独立仓库单独维护（分类明确、模块封装），同时以 submodule 挂进本仓库。功能上负责文章/素材目录的增删改查、图片上传自动转 webp、front-matter 参数管理，内置 Markdown 编辑器（源码 + 预览双模式，支持可视化编辑 Mermaid 图、公式、chart），并自带博客本地服务的启动/关闭（一键测试预览）。远期方向：在线开发模式、可视化 + 源码双通道的样式修改、Agent 全面接入参与所有功能。
+

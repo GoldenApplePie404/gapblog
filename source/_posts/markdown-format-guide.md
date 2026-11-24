@@ -368,6 +368,101 @@ cover: /images/posts/my-post/cover.webp
 
 {% postimg fm.webp %}
 
+## 内联 SVG（动画图示）
+
+文章详情页完整支持内联 SVG（含 CSS 动画与 SMIL 动画），直接在 Markdown 里写 `<svg>` 标签即可。适合做波形示意、信号流程图等可动画、可缩放的图示。
+
+### CSS 动画（SVG 内部 `<style>` 驱动）
+
+一个旋转 + dash 伸缩的进度环：
+
+<svg viewBox="0 0 120 120" width="160" height="160" role="img" aria-label="旋转进度环示例">
+  <style>
+    .fmt-svg-ring { transform-origin: 60px 60px; animation: fmtsvg-spin 2.4s linear infinite; }
+    .fmt-svg-arc { stroke-dasharray: 60 190; animation: fmtsvg-dash 1.6s ease-in-out infinite; }
+    @keyframes fmtsvg-spin { to { transform: rotate(360deg); } }
+    @keyframes fmtsvg-dash { 0%, 100% { stroke-dashoffset: 0; } 50% { stroke-dashoffset: -40; } }
+  </style>
+  <circle cx="60" cy="60" r="40" fill="none" stroke="#ff8c42" stroke-opacity="0.2" stroke-width="10"/>
+  <circle class="fmt-svg-arc" cx="60" cy="60" r="40" fill="none" stroke="#ff8c42" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+  <g class="fmt-svg-ring">
+    <rect x="56" y="2" width="8" height="8" rx="2" fill="#ff8c42"/>
+  </g>
+</svg>
+
+### SMIL 动画（原生 `<animate>` 标签）
+
+不依赖 CSS 的小球跳动（带挤压形变）：
+
+<svg viewBox="0 0 160 80" width="240" height="120" role="img" aria-label="跳动小球示例">
+  <line x1="20" y1="62" x2="140" y2="62" stroke="#ffb27f" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="80" cy="30" r="12" fill="#ff8c42">
+    <animate attributeName="cy" values="30;18;30;30" keyTimes="0;0.35;0.7;1" dur="1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 1 1; 0 0 0.6 1; 0 0 1 1"/>
+    <animate attributeName="rx" values="12;11;13;12" dur="1.2s" repeatCount="indefinite"/>
+  </circle>
+</svg>
+
+### 呼吸文字
+
+<svg viewBox="0 0 300 60" width="300" height="60">
+  <style>
+    .fmt-svg-text { animation: fmtsvg-pulse 2s ease-in-out infinite; }
+    @keyframes fmtsvg-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  </style>
+  <text class="fmt-svg-text" x="150" y="38" text-anchor="middle" font-size="22" fill="#ff8c42" font-family="system-ui">SVG Render OK ✓</text>
+</svg>
+
+### 开源图标示例（Lucide）
+
+三个图标取自知名开源图标库 [Lucide](https://lucide.dev)（ISC 许可，v1.74.0），官方 SVG 源码直接内嵌进文章，再叠加主题色、入场动画与悬停交互：
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#ff8c42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lucide audio-lines 图标" style="margin-right:20px">
+  <style>
+    .fmt-lu-eq path { transform-box: fill-box; transform-origin: center; animation: fmt-lu-eq 1.1s ease-in-out infinite; }
+    .fmt-lu-eq path:nth-child(2) { animation-delay: 0.12s; }
+    .fmt-lu-eq path:nth-child(3) { animation-delay: 0.24s; }
+    .fmt-lu-eq path:nth-child(4) { animation-delay: 0.36s; }
+    .fmt-lu-eq path:nth-child(5) { animation-delay: 0.48s; }
+    .fmt-lu-eq path:nth-child(6) { animation-delay: 0.6s; }
+    @keyframes fmt-lu-eq { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.45); } }
+  </style>
+  <g class="fmt-lu-eq">
+    <path d="M2 10v3"/>
+    <path d="M6 6v11"/>
+    <path d="M10 3v18"/>
+    <path d="M14 8v7"/>
+    <path d="M18 5v13"/>
+    <path d="M22 10v3"/>
+  </g>
+</svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#ff8c42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lucide music 图标" style="margin-right:20px">
+  <path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/>
+  <circle cx="18" cy="16" r="3"/>
+  <circle cx="6" cy="19" r="3"/>
+</svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#ff8c42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lucide cat 图标">
+  <style>
+    .fmt-lu-cat path { transition: stroke 0.3s; cursor: pointer; }
+    .fmt-lu-cat:hover path { stroke: #e2610c; }
+  </style>
+  <g class="fmt-lu-cat">
+    <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+    <path d="M8 14v.5"/>
+    <path d="M16 14v.5"/>
+    <path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
+  </g>
+</svg>
+
+波形条的伸缩是给官方路径叠加的 CSS 动画，猫咪悬停会变色——知名图标库的路径同样可以自由加工。图标源码可在 [lucide.dev](https://lucide.dev/icons) 查阅，复制 SVG 后按需改 `stroke`、尺寸即可嵌入文章。
+
+> **注意事项**：
+> - `<svg>` 块前后留空行，避免与 Markdown 语法混排
+> - SVG 块内部按纯 HTML 处理，里面的 Markdown 不会被解析
+> - 通过 `![]()` / `{% postimg %}` 引用的**外部 .svg 文件**走 `<img>` 渲染：显示正常、CSS 动画有效，但脚本不会执行
+> - 类名要加前缀避免和主题样式冲突（本页用 `fmt-svg-` 前缀）
+
 ## 其他格式
 
 - 水平线：下方即是

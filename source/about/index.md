@@ -53,7 +53,6 @@ date: 2026-08-25 23:00:00
 - **GitHub**：<https://github.com/GoldenApplePie404/>
 - **BiliBili**：<https://space.bilibili.com/399173069>
 - **爱发电**：<https://afdian.com/a/goldenapplepie>
-- **X（Twitter）**：<https://x.com/GoldenApplePiee>
 - **邮箱**：<2522576044@qq.com>
 
 ## 关于赞助

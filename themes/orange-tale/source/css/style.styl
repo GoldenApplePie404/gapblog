@@ -657,6 +657,16 @@ img { max-width: 100%; }
 .social-link:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 .footer-bottom { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 16px; text-align: center; font-size: 0.78rem; opacity: 0.75; }
 .footer-bottom a { color: var(--amber); }
+
+/* 彩蛋 · 摩斯电码行（页脚电文 / 404 装饰共用一套原语）
+   点划按真实时序排出：hover 提亮成主题橙，暗示「这行有东西」 */
+.morse-row { display: inline-flex; align-items: center; gap: 4px; opacity: 0.4; transition: opacity 0.2s ease; cursor: help; }
+.morse-row:hover { opacity: 1; }
+.m-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--text); }
+.m-dash { width: 11px; height: 4px; border-radius: 2px; background: var(--text); }
+.morse-row:hover .m-dot, .morse-row:hover .m-dash { background: var(--amber); }
+.m-lgap { width: 7px; }
+.m-wgap { width: 18px; }
 .footer-icp { font-size: 0.78rem; opacity: 0.6; }
 
 /* ===== 回到顶部 ===== */
@@ -759,30 +769,36 @@ img { max-width: 100%; }
   0%, 100% { box-shadow: 0 6px 18px rgba(249, 115, 22, 0.22); }
   50%      { box-shadow: 0 8px 30px rgba(249, 115, 22, 0.45); }
 }
-/* 环绕轨道：淡虚线圆 + 一道反向环流的亮橙弧光 */
-.pl-orbit {
+/* Material 风格不确定进度环：淡轨道圆 + 圆头弧段，弧段边旋转边伸缩（r=46，周长≈289） */
+.pl-ring {
   position: absolute;
-  inset: -11px;
-  border-radius: 50%;
-  border: 2px dashed rgba(249, 115, 22, 0.3);
-  animation: pl-orbit-spin 1.6s linear infinite;
+  inset: -13px;
+  width: calc(100% + 26px);
+  height: calc(100% + 26px);
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: pl-ring-rot 1.6s linear infinite;
 }
-/* 一道亮橙弧光：与虚线轨道反向环流，增加层次但不喧宾夺主 */
-.pl-orbit::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 3px solid transparent;
-  border-top-color: rgba(249, 115, 22, 0.8);
-  border-right-color: rgba(249, 115, 22, 0.25);
-  animation: pl-orbit-spin-rev 1.1s linear infinite;
+.pl-ring-track {
+  fill: none;
+  stroke: rgba(249, 115, 22, 0.18);
+  stroke-width: 5;
 }
-@keyframes pl-orbit-spin {
+.pl-ring-arc {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+  animation: pl-arc-dash 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes pl-ring-rot {
   to { transform: rotate(360deg); }
 }
-@keyframes pl-orbit-spin-rev {
-  to { transform: rotate(-360deg); }
+/* 弧段从「刚探出头」到「绕大半圈再缩回」，配合整体旋转形成流动感 */
+@keyframes pl-arc-dash {
+  0%   { stroke-dasharray: 1 289;    stroke-dashoffset: 0; }
+  50%  { stroke-dasharray: 130 159;  stroke-dashoffset: 55; }
+  100% { stroke-dasharray: 1 289;    stroke-dashoffset: -289; }
 }
 @keyframes pl-bob {
   0%, 100% { transform: translateY(0); }
@@ -818,6 +834,7 @@ img { max-width: 100%; }
 
 /* 文本下方的波浪小圆点：与文字共用同一条时间线，波浪正好接着往下走 */
 .pl-dots { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 20px; height: 12px; }
+
 .pl-dots i {
   display: block; width: 8px; height: 8px; border-radius: 50%;
   background: var(--primary);
@@ -882,7 +899,7 @@ html.pl-ready .site-footer { transition-delay: 0.22s; }
   .pl-text { animation: none !important; opacity: 1 !important; transform: none !important; }
   .pl-text i, .pl-dots i { animation: none !important; transform: none !important; opacity: 1 !important; }
   .pl-icon, .pl-icon-wrap { animation: none !important; transform: none !important; }
-  .pl-orbit, .pl-orbit::after { animation: none !important; }
+  .pl-ring, .pl-ring-arc { animation: none !important; }
   .pl-bar-fill { animation: none !important; width: 100% !important; }
   .pl-curtain { display: none; }
   html.pl-exit .pl-body { animation: pl-veil 0.3s ease both; }
@@ -1376,6 +1393,26 @@ body.has-music { padding-bottom: 60px; }
 [data-theme="dark"] .mp-vol input { background: #2a251d; }
 [data-theme="dark"] .mp-time, [data-theme="dark"] .mp-vol { color: var(--muted); }
 [data-theme="dark"] .mp-collapse { color: var(--muted); }
+
+/* ---- 404 页（仅顶栏 + 中央 + 底栏，无侧栏） ---- */
+.nf-wrap { display: flex; align-items: center; justify-content: center; min-height: 62vh; padding: 56px 20px; }
+.nf-card { text-align: center; max-width: 460px; }
+.nf-mascot-wrap { display: inline-block; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); animation: nf-float 3.2s ease-in-out infinite; }
+.nf-mascot { display: block; width: clamp(180px, 30vw, 240px); height: auto; }
+@keyframes nf-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.nf-code { font-family: 'ZCOOL KuaiLe', var(--font-title), sans-serif; font-size: clamp(96px, 16vw, 150px); line-height: 1.05; color: var(--primary); text-shadow: 0 6px 28px rgba(255,151,0,.22); }
+.nf-title { font-family: 'ZCOOL KuaiLe', var(--font-title), sans-serif; font-size: clamp(1.3rem, 3.2vw, 1.7rem); font-weight: 400; color: var(--text); margin: 12px 0 8px; }
+.nf-desc { color: var(--muted); font-size: 1rem; margin-bottom: 28px; }
+.nf-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.nf-btn { display: inline-flex; align-items: center; gap: 7px; padding: 12px 26px; border-radius: 12px; text-decoration: none; font-size: 1rem; font-weight: 500; transition: transform .2s, box-shadow .2s, background .2s; }
+.nf-ic { width: 17px; height: 17px; }
+.nf-btn-main { background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(255,151,0,.28); }
+.nf-btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255,151,0,.38); }
+.nf-btn-ghost { background: var(--primary-soft); color: var(--primary-deep); }
+.nf-btn-ghost:hover { transform: translateY(-2px); background: var(--yellow); }
+.nf-btn:active { transform: translateY(0); }
+.nf-tip { font-size: .82rem; color: var(--muted); opacity: .75; margin-top: 32px; }
+@media (prefers-reduced-motion: reduce) { .nf-mascot-wrap { animation: none; } }
 [data-theme="dark"] .mp-collapse:hover { color: var(--primary); background: rgba(255,184,77,0.15); }
 [data-theme="dark"] .mp-float { background: var(--primary); color: #14110c; }
 [data-theme="dark"] .mp-float:hover { box-shadow: 0 12px 26px rgba(255,151,0,0.5); }

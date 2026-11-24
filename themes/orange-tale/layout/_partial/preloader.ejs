@@ -11,10 +11,14 @@
 <div class="pl" id="preloader" role="status" aria-live="polite" aria-label="页面加载中">
   <div class="pl-body">
     <div class="pl-inner">
-      <!-- 加载形象：独立于顶栏 icon 的专属图（orange 底猫娘） + 环绕轨道光点 -->
+      <!-- 加载形象：独立于顶栏 icon 的专属图（orange 底猫娘）+ Material 风格进度环
+           （淡轨道圆 + 圆头弧段旋转伸缩，大厂 loading 的经典做法） -->
       <span class="pl-icon-wrap" aria-hidden="true">
+        <svg class="pl-ring" viewBox="0 0 100 100">
+          <circle class="pl-ring-track" cx="50" cy="50" r="46"/>
+          <circle class="pl-ring-arc" cx="50" cy="50" r="46"/>
+        </svg>
         <img class="pl-icon" src="<%- url_for('images/site/preloader-icon.webp') %>" alt="">
-        <i class="pl-orbit"></i>
       </span>
       <!-- 逐字波浪：直接在模板里拆好 <i>（服务端输出即最终结构，JS 不再重排文本，
            避免纯文本 → 逐字切换瞬间的间距跳变）；改文案只需改下面这个字符串 -->

@@ -10,11 +10,18 @@
     <%- partial('_partial/hero') %>
   <% } %>
   <main class="site-main">
+    <% if (page.no_sidebar) { %>
+    <!-- 全宽布局：无侧栏（404 等特殊页） -->
+    <div class="container container-narrow">
+      <%- body %>
+    </div>
+    <% } else { %>
     <div class="container page-grid">
       <%- partial('_partial/sidebar-left') %>
       <div class="content-main"><%- body %></div>
       <%- partial('_partial/sidebar-right') %>
     </div>
+    <% } %>
   </main>
   <%- partial('_partial/footer') %>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" data-back-top>

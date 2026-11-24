@@ -1,0 +1,22 @@
+<%#
+  404 页内容片段：由 layout.ejs 包裹（front-matter 设 no_sidebar: true 去掉侧栏）
+%>
+<div class="nf-wrap">
+  <div class="nf-card">
+    <span class="nf-mascot-wrap"><img class="nf-mascot" src="<%- url_for('images/site/404-icon.webp') %>" alt="躲在角落的金苹果派吉祥物"></span>
+    <div class="nf-code">404</div>
+    <h1 class="nf-title">页面被金苹果派吃了~</h1>
+    <p class="nf-desc">你访问的链接可能已被移除，或者从未存在过。</p>
+    <div class="nf-actions">
+      <a class="nf-btn nf-btn-main" href="<%- url_for('/') %>">
+        <svg class="nf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        回到首页
+      </a>
+      <a class="nf-btn nf-btn-ghost" href="<%- url_for('/archives/') %>">
+        <svg class="nf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        浏览文章
+      </a>
+    </div>
+    <div class="nf-tip">或者检查一下浏览器地址栏是否有拼写错误</div>
+  </div>
+</div>

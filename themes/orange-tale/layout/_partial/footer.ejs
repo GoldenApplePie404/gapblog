@@ -55,6 +55,8 @@
     </div>
     <div class="footer-bottom">
       <p>© <%- date(Date.now(), 'YYYY') %> <%- config.author || config.title %></p>
+      <%# 彩蛋 · 页脚电文：GOLDENAPPLEPIE 的标准摩斯编码，hover 提亮，懂的人自然懂 %>
+      <div class="morse-row" title="--. --- .-.. -.. . -. .- .--. .--. .-.. . .--. .. ." aria-hidden="true"><% var MORSE_MAP = { A: '.-', D: '-..', E: '.', G: '--.', I: '..', L: '.-..', N: '-.', O: '---', P: '.--.' }; %><% ['GOLDEN', 'APPLEPIE'].forEach(function (word, wi) { %><% if (wi > 0) { %><i class="m-wgap"></i><% } %><% word.split('').forEach(function (ch, ci) { %><% if (ci > 0) { %><i class="m-lgap"></i><% } %><% MORSE_MAP[ch].split('').forEach(function (s) { %><i class="<%= s === '.' ? 'm-dot' : 'm-dash' %>"></i><% }); %><% }); %><% }); %></div>
       <% if (theme.footer && theme.footer.icp) { %><p class="footer-icp"><%= theme.footer.icp %></p><% } %>
     </div>
   </div>
